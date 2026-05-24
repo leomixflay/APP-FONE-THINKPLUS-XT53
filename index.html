@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThinPlus XT53 Control</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.top {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.top h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.top p {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.status {
+  margin-top: 18px;
+  background: rgba(255,255,255,0.08);
+  padding: 14px;
+  border-radius: 18px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 18px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.02);
+}
+
+.section {
+  margin-top: 28px;
+}
+
+.section h2 {
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  padding: 14px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+
+.switch {
+  position: relative;
+  width: 54px;
+  height: 28px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #64748b;
+  transition: .4s;
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #22c55e;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.eq {
+  margin-bottom: 18px;
+}
+
+.eq label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.eq input[type=range] {
+  width: 100%;
+  accent-color: #3b82f6;
+}
+
+.battery {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 18px;
+  padding: 15px;
+}
+
+.battery-bar {
+  height: 18px;
+  width: 100%;
+  background: #334155;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.battery-level {
+  height: 100%;
+  width: 82%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+footer {
+  margin-top: 25px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+  </style>
+</head>
+<body>  <div class="app">
+    <div class="top">
+      <h1>ThinPlus XT53</h1>
+      <p>Central de Controle Bluetooth</p><div class="status" id="status">
+    🔴 Fone desconectado
+  </div>
+
+  <button class="btn" onclick="connectBluetooth()">
+    Conectar Fone
+  </button>
+</div>
+
+<div class="section">
+  <h2>Funções</h2>
+
+  <div class="toggle">
+    <span>Cancelamento de Ruído</span>
+    <label class="switch">
+      <input type="checkbox" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="toggle">
+    <span>Modo Gamer</span>
+    <label class="switch">
+      <input type="checkbox">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="toggle">
+    <span>Som HD</span>
+    <label class="switch">
+      <input type="checkbox" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="toggle">
+    <span>Controle por Toque</span>
+    <label class="switch">
+      <input type="checkbox" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Equalizador</h2>
+
+  <div class="eq">
+    <label>Graves</label>
+    <input type="range" min="0" max="100" value="80">
+  </div>
+
+  <div class="eq">
+    <label>Médios</label>
+    <input type="range" min="0" max="100" value="65">
+  </div>
+
+  <div class="eq">
+    <label>Agudos</label>
+    <input type="range" min="0" max="100" value="75">
+  </div>
+
+  <button class="btn" onclick="saveEQ()">
+    Salvar Equalização
+  </button>
+</div>
+
+<div class="section battery">
+  <h2>Bateria</h2>
+  <p>Fone Direito: 82%</p>
+
+  <div class="battery-bar">
+    <div class="battery-level"></div>
+  </div>
+</div>
+
+<footer>
+  ThinPlus XT53 App • HTML + CSS + JavaScript
+</footer>
+
+  </div>  <script>
+    async function connectBluetooth() {
+      const status = document.getElementById('status');
+
+      if (!navigator.bluetooth) {
+        alert('Seu navegador não suporta Bluetooth Web API.');
+        return;
+      }
+
+      try {
+        const device = await navigator.bluetooth.requestDevice({
+          acceptAllDevices: true,
+          optionalServices: ['battery_service']
+        });
+
+        status.innerHTML = '🟢 Conectado: ' + device.name;
+      } catch (error) {
+        console.log(error);
+        status.innerHTML = '🔴 Conexão cancelada';
+      }
+    }
+
+    function saveEQ() {
+      alert('Configurações do equalizador salvas com sucesso!');
+    }
+  </script></body>
+</html>=
